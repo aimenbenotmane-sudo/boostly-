@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Visibilité Locale - Top 3 Google Garanti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .highlight {
+            color: #ffd700;
+            text-decoration: underline;
+            text-decoration-color: #ffd700;
+            text-decoration-thickness: 3px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero .problem {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 700px;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            background: #ffed4e;
+        }
+
+        .stats {
+            background: #f8f9fa;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .offers {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .offer-card.popular {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .offer-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .offer-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .offer-subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .offer-price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .offer-price-old {
+            font-size: 1.3rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-bottom: 20px;
+        }
+
+        .offer-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .offer-features li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1rem;
+            color: #555;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .offer-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .offer-bonus {
+            background: #fff8dc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ffd700;
+        }
+
+        .offer-bonus-title {
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .offer-bonus ul {
+            list-style: none;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .offer-bonus li:before {
+            content: '🎁 ';
+            margin-right: 5px;
+        }
+
+        .offer-guarantee {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            color: #2e7d32;
+            border: 2px solid #4caf50;
+        }
+
+        .offer-cta {
+            display: block;
+            background: #667eea;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .offer-cta:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .offer-time {
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .subscriptions {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .subscription-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .subscription-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .subscription-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .subscription-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .subscription-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .subscription-price span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: #999;
+        }
+
+        .process {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .step-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button-primary {
+            background: #ffd700;
+            color: #333;
+        }
+
+        .cta-button-primary:hover {
+            background: #ffed4e;
+            transform: translateY(-3px);
+        }
+
+        .cta-button-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .faq {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 25px 25px;
+            max-height: 500px;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ffd700;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .offers-grid,
+            .subscription-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            text-decoration: none;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.7);
+        }
+
+        #contact {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            color: white;
+        }
+
+        #contact h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        #contact p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            background: #20bd5a;
+        }
+
+        .audit-note {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            background: rgba(255, 215, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>Vous Perdez <span class="highlight">10-20 Clients par Semaine</span></h1>
+            <p>97% de vos clients vous cherchent sur Google. S'ils ne vous trouvent pas, ils vont chez le concurrent.</p>
+            
+            <div class="problem">
+                🚨 Votre profil Google est incomplet, vos photos sont floues, vous avez 3 vieux avis...<br>
+                <strong>Résultat : Vous êtes INVISIBLE et vous perdez des milliers d'euros chaque mois.</strong>
+            </div>
+
+            <p style="font-size: 1.3rem; margin: 20px 0; font-weight: bold;">
+                ✅ Audit Gratuit Offert - On fait le point ensemble sur votre visibilité actuelle
+            </p>
+
+            <a href="#offers" class="cta-primary">Je Veux Dominer Ma Zone 🚀</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">97%</div>
+                <div class="stat-label">des clients cherchent sur Google avant d'acheter</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">+30%</div>
+                <div class="stat-label">de visibilité en moyenne après optimisation</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">14 jours</div>
+                <div class="stat-label">pour être dans le Top 3 Google Maps</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Garanti ou remboursé + dédommagement</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="offers">
+        <h2 class="section-title">Mes Offres Irrésistibles</h2>
+        <p class="section-subtitle">Choisissez le pack qui correspond à vos ambitions. Tous incluent ma garantie résultats ou remboursé.</p>
+
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-icon">💼</div>
+                <h3 class="offer-title">Pack Visibilité Pro</h3>
+                <p class="offer-subtitle">Profil Google Top 3 + 15 avis 5⭐ en 30 jours</p>
+                
+                <div class="offer-price">690€</div>
+                <div class="offer-price-old">Valeur : 2 149€</div>
+
+                <ul class="offer-features">
+                    <li>Optimisation Google Business complète</li>
+                    <li>10 photos HD professionnelles</li>
+                    <li>Stratégie 15+ avis 5 étoiles</li>
+                    <li>4 posts réseaux sociaux</li>
+                    <li>Formation vidéo 30 min</li>
+                    <li>Support 10 jours WhatsApp</li>
+                </ul>
+
+                <div class="offer-bonus">
+                    <div class="offer-bonus-title">🎁 Bonus Inclus</div>
+                    <ul>
+                        <li>Widget avis Google site (300€)</li>
+                        <li>Mini audit SEO local (200€)</li>
+                        <li>2 semaines entretien offertes</li>
+                    </ul>
+                </div>
+
+                <div class="offer-guarantee">
+                    🛡️ Top 3 + 10 avis ou remboursé + 100€
+                </div>
+
+                <a href="https://wa.me/33766606472?text=Bonjour,%20je%20suis%20intéressé%20par%20le%20Pack%20Visibilité%20Pro%20et%20je%20souhaite%20un%20audit%20gratuit" class="offer-cta" target="_blank">Je Réserve Mon Audit Gratuit</a>
+                <div class="offer-time">⏱️ Livraison : 2 semaines</div>
+            </div>
+
+            <div class="offer-card popular">
+                <div class="popular-badge">⭐ POPULAIRE</div>
+                <div class="offer-icon">🚀</div>
+                <h3 class="offer-title">Pack Domination Locale</h3>
+                <p class="offer-subtitle">Logo + Google Ads + Domination totale</p>
+                
+                <div class="offer-price">1 490€</div>
+                <div class="offer-price-old">Valeur : 3 200€</div>
+
+                <ul class="offer-features">
+                    <li>Tout du Pack Visibilité Pro</li>
+                    <li>Campagne Google Ads (budget 200€ inclus)</li>
+                    <li>8 posts réseaux sociaux pros</li>
+                    <li>6 stories Instagram</li>
+                    <li>Planning éditorial 1 mois</li>
+                    <li>Support 1 mois complet</li>
+                </ul>
+
+                <div class="offer-bonus">
+                    <div class="offer-bonus-title">🎁 Bonus Inclus</div>
+                    <ul>
+                        <li>10 templates Stories</li>
+                        <li>Script téléphone "Closer un client"</li>
+                        <li>1 mois Présence Active offert (249€)</li>
+                    </ul>
+                </div>
+
+                <div class="offer-guarantee">
+                    🛡️ Support pendant 2 mois
+                </div>
+
+                <a href="https://wa.me/33766606472?text=Bonjour,%20je%20suis%20intéressé%20par%20le%20Pack%20Domination%20Locale%20et%20je%20souhaite%20un%20audit%20gratuit" class="offer-cta" target="_blank">Je Réserve Mon Audit Gratuit 💪</a>
+                <div class="offer-time">⏱️ Livraison : 3 semaines</div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">🎨</div>
+                <h3 class="offer-title">Pack Charte Graphique</h3>
+                <p class="offer-subtitle">Identité visuelle complète pour votre business</p>
+                
+                <div class="offer-price">999€</div>
+                <div class="offer-price-old">Valeur : 1 899€</div>
+
+                <ul class="offer-features">
+                    <li>Logo professionnel moderne</li>
+                    <li>Charte graphique complète</li>
+                    <li>Design flyers professionnels</li>
+                    <li>Menu restaurant design</li>
+                    <li>Menu TV animé (60 sec)</li>
+                    <li>10 templates Stories personnalisés</li>
+                </ul>
+
+                <div class="offer-bonus">
+                    <div class="offer-bonus-title">🎁 Bonus Inclus</div>
+                    <ul>
+                        <li>Fichiers sources modifiables</li>
+                        <li>Guide d'utilisation de la charte</li>
+                        <li>Support 15 jours</li>
+                    </ul>
+                </div>
+
+                <div class="offer-guarantee">
+                    🛡️ Révisions illimitées jusqu'à satisfaction
+                </div>
+
+                <a href="https://wa.me/33766606472?text=Bonjour,%20je%20suis%20intéressé%20par%20le%20Pack%20Charte%20Graphique%20et%20je%20souhaite%20un%20audit%20gratuit" class="offer-cta" target="_blank">Je Réserve Mon Audit Gratuit</a>
+                <div class="offer-time">⏱️ Livraison : 2-3 semaines</div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">⭐</div>
+                <h3 class="offer-title">Pack Excellence Digitale</h3>
+                <p class="offer-subtitle">Shooting pro + Landing page + Stratégie complète</p>
+                
+                <div class="offer-price">1 990€</div>
+                <div class="offer-price-old">Valeur : 4 399€</div>
+
+                <ul class="offer-features">
+                    <li>Tout du Pack Visibilité Pro</li>
+                    <li>Shooting photo 1h30 (20 photos HD)</li>
+                    <li>12 posts + 8 stories premium</li>
+                    <li>Audit concurrence top 3</li>
+                    <li>Landing page 1-page réservation</li>
+                    <li>Planning éditorial 1 mois</li>
+                    <li>Audit hebdomadaire 1x/semaine</li>
+                    <li>Formation avancée 1h live</li>
+                    <li>Support premium 1 mois</li>
+                </ul>
+
+                <div class="offer-bonus">
+                    <div class="offer-bonus-title">🎁 Bonus Premium</div>
+                    <ul>
+                        <li>Rapport concurrent automatisé</li>
+                        <li>5 templates "Promo Flash"</li>
+                        <li>1 mois Domination offert (399€)</li>
+                    </ul>
+                </div>
+
+                <div class="offer-guarantee">
+                    🛡️ +30% visibilité + 20 clients ou support illimité
+                </div>
+
+                <a href="https://wa.me/33766606472?text=Bonjour,%20je%20suis%20intéressé%20par%20le%20Pack%20Excellence%20Digitale%20et%20je%20souhaite%20un%20audit%20gratuit" class="offer-cta" target="_blank">Je Réserve Mon Audit Gratuit</a>
+                <div class="offer-time">⏱️ Livraison : 3-4 semaines</div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">🍽️</div>
+                <h3 class="offer-title">Pack Restaurant Elite</h3>
+                <p class="offer-subtitle">Identité visuelle + Menu TV + Food photo + Prospection</p>
+                
+                <div class="offer-price">2 890€</div>
+                <div class="offer-price-old">Valeur : 5 199€</div>
+
+                <ul class="offer-features">
+                    <li>Optimisation Google Business resto</li>
+                    <li>Charte graphique complète (couleurs, typos)</li>
+                    <li>Logo professionnel moderne</li>
+                    <li>Menu digital animé TV (60 sec)</li>
+                    <li>Flyers menu A5 design + impression (100 ex)</li>
+                    <li>Shooting food photo 12 plats HD</li>
+                    <li>Campagne Google Ads (budget 150€)</li>
+                    <li>12 posts Instagram appétissants</li>
+                    <li>Planning éditorial 1 mois</li>
+                    <li>Système obtention avis clients</li>
+                    <li>Distribution locale 50 flyers</li>
+                    <li>Support 2 mois</li>
+                </ul>
+
+                <div class="offer-bonus">
+                    <div class="offer-bonus-title">🎁 Bonus Restaurant</div>
+                    <ul>
+                        <li>QR Code menu digital interactif</li>
+                        <li>5 templates Stories "Plat du Jour"</li>
+                        <li>Affiche A3 menu vitrine</li>
+                    </ul>
+                </div>
+
+                <div class="offer-guarantee">
+                    🛡️ Support pendant 2 mois
+                </div>
+
+                <a href="https://wa.me/33766606472?text=Bonjour,%20je%20suis%20intéressé%20par%20le%20Pack%20Restaurant%20Elite%20et%20je%20souhaite%20un%20audit%20gratuit" class="offer-cta" target="_blank">Je Réserve Mon Audit Gratuit</a>
+                <div class="offer-time">⏱️ Livraison : 4 semaines</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="subscriptions">
+        <h2 class="section-title">Abonnements Récurrents</h2>
+        <p class="section-subtitle">Maintenez votre domination locale avec un accompagnement mensuel. Sans engagement.</p>
+
+        <div class="subscription-grid">
+            <div class="subscription-card">
+                <div class="subscription-name">🔧 Entretien Essentiel</div>
+                <div class="subscription-price">149€<span>/mois</span></div>
+                <ul class="offer-features">
+                    <li>4 posts réseaux sociaux</li>
+                    <li>Vérification Google Business</li>
+                    <li>Réponses à tous les avis</li>
+                    <li>Rapport mensuel</li>
+                    <li>1 email marketing promo</li>
+                </ul>
+                <a href="https://wa.me/33766606472?text=Bonjour,%20je%20suis%20intéressé%20par%20l'abonnement%20Entretien%20Essentiel%20et%20je%20souhaite%20un%20audit%20gratuit" class="offer-cta" target="_blank">Je Réserve Mon Audit Gratuit</a>
+            </div>
+
+            <div class="subscription-card">
+                <div class="subscription-name">⚡ Présence Active</div>
+                <div class="subscription-price">249€<span>/mois</span></div>
+                <ul class="offer-features">
+                    <li>Tout de l'Entretien</li>
+                    <li>8 posts/mois (2 par semaine)</li>
+                    <li>4 stories Instagram</li>
+                    <li>Optimisation mensuelle</li>
+                    <li>Support prioritaire 24h</li>
+                    <li>Suivi positions Google Maps</li>
+                </ul>
+                <a href="https://wa.me/33766606472?text=Bonjour,%20je%20suis%20intéressé%20par%20l'abonnement%20Présence%20Active%20et%20je%20souhaite%20un%20audit%20gratuit" class="offer-cta" target="_blank">Je Réserve Mon Audit Gratuit</a>
+            </div>
+
+            <div class="subscription-card">
+                <div class="subscription-name">🚀 Domination Locale</div>
+                <div class="subscription-price">399€<span>/mois</span></div>
+                <ul class="offer-features">
+                    <li>Tout de la Présence Active</li>
+                    <li>12 posts premium/mois</li>
+                    <li>1 vidéo Reels 30 sec</li>
+                    <li>Campagne avis (5-10 nouveaux)</li>
+                    <li>Call stratégique 30 min</li>
+                    <li>1 campagne promo complète</li>
+                </ul>
+                <a href="https://wa.me/33766606472?text=Bonjour,%20je%20suis%20intéressé%20par%20l'abonnement%20Domination%20Locale%20et%20je%20souhaite%20un%20audit%20gratuit" class="offer-cta" target="_blank">Je Réserve Mon Audit Gratuit</a>
+            </div>
+
+            <div class="subscription-card">
+                <div class="subscription-
